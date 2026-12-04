@@ -10,6 +10,76 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">  
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+.app-layout {
+  display: flex;
+  gap: 25px;
+  align-items: flex-start;
+}
+
+.menu-lateral {
+  width: 250px;
+  min-width: 250px;
+  background: #111c2e;
+  border: 1px solid #26364d;
+  border-radius: 16px;
+  padding: 22px;
+  min-height: 650px;
+  box-sizing: border-box;
+}
+
+.marca {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #34465f;
+}
+
+.marca h2 {
+  color: #ffffff;
+  margin: 0;
+}
+
+.marca span {
+  color: #38bdf8;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.menu-lateral nav a {
+  display: block;
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 14px 10px;
+  margin: 5px 0;
+  border-radius: 8px;
+}
+
+.menu-lateral nav a:hover {
+  background: #1d3554;
+  color: #38bdf8;
+}
+
+.contenido-principal {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 800px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .menu-lateral {
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+  }
+
+  .menu-lateral nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+}
 <style>
 body{font-family:Arial,sans-serif;background:#f1f5f9;margin:0;padding:16px;color:#172033}
 main{max-width:650px;margin:auto}
@@ -27,7 +97,7 @@ body {
   background: #080f1c;
   color: #e5edf8;
 }
-
+  
 main {
   max-width: 1500px;
   margin: auto;
@@ -144,6 +214,24 @@ button.secondary {
 </style>
 </head>
 <body>
+ <div class="app-layout">
+ <aside class="menu-lateral">
+ <div class="marca">
+ <h2>CAR WASH</h2>
+ <span>INTELLIGENCE</span>
+ </div>
+ <nav>
+ <a href="#estadisticas">Resumen general</a>
+ <a href="#graficaTecnicos">Técnicos</a>
+ <a href="#graficaClientes">Clientes</a>
+ <a href="#graficaAverias">Averías</a>
+ <a href="#graficaProductividad">Productividad</a>
+ <a href="#estadisticas">Costes</a>
+ <a href="#mapaCalor">Mapa de Alemania</a>
+ <a href="#estadisticas">Informes inteligentes</a>
+ </nav>
+ </aside>
+ <div class="contenido-principal">
 <main>
 <h1>Car Wash<br>Servicio Técnico</h1>
 <div class="panel">
@@ -287,6 +375,8 @@ button.secondary {
   </div>
 </div>    
 </section>
+ </div>
+ </div>
 <script>
 const SUPABASE_URL = "https://kcyfukwyqfgiuavulhuf.supabase.co";
 const SUPABASE_KEY = "sb_publishable_E_SgYg8Cobiv9cQoylfvMQ_aI5BiT_8";
